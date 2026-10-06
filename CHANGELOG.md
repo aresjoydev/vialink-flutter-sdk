@@ -1,3 +1,10 @@
+## 3.2.17
+
+- pub.dev 메타데이터 정리
+  - `repository`·`issue_tracker` 를 공개 GitHub 저장소(aresjoydev/vialink-flutter-sdk)로 지정
+  - `homepage` 를 ViaLink 링크로 변경
+  - 코드·Dart API 변경 없음.
+
 ## 3.2.16
 
 - iOS 네이티브 바이너리를 ViaLinkCore v3.3.0 으로 업데이트

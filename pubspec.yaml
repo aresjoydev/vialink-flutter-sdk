@@ -1,7 +1,9 @@
 name: vialink_flutter_plugin
 description: ViaLink 딥링크 SDK for Flutter - 네이티브 SDK 기반 브릿지 플러그인
-version: 3.2.16
-homepage: https://vialink.app
+version: 3.2.17
+homepage: https://vialink.app/vialink/u5i6ft/vialink-flutter-sdk
+repository: https://github.com/aresjoydev/vialink-flutter-sdk
+issue_tracker: https://github.com/aresjoydev/vialink-flutter-sdk/issues
 
 environment:
   sdk: ^3.11.4
