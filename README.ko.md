@@ -37,9 +37,11 @@ Android · iOS 네이티브 SDK를 그대로 감싼 브릿지라, Dart 코드 �
 
 ## 설치
 
+Flutter 3.44+ / Dart 3.12+ 가 필요합니다. Android 플러그인은 [Built-in Kotlin](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin) 을 사용하므로 AGP 8 은 물론 AGP 9(`android.builtInKotlin=true` 포함)에서도 빌드됩니다.
+
 ```yaml
 dependencies:
-  vialink_flutter_plugin: ^3.2.17
+  vialink_flutter_plugin: ^3.2.18
 ```
 
 ## 사용법

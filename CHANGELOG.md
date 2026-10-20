@@ -1,3 +1,16 @@
+## 3.2.18
+
+- Android: Built-in Kotlin 으로 마이그레이션
+  - 플러그인이 Kotlin Gradle Plugin(KGP, `kotlin-android`)을 더 이상 직접 적용하지 않습니다.
+  - AGP 9 앱에서 표시되던 `Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP)` 경고가 사라지고, `android.builtInKotlin=true` 앱에서도 빌드됩니다.
+- Android: `compileSdk` 34 → 36
+  - 번들 AAR 이 `minCompileSdk=36` 을 요구해 AGP 9 앱에서 `:vialink_flutter_plugin:checkDebugAarMetadata` 단계에서 빌드가 실패하던 문제를 수정했습니다.
+- Android: 플러그인 모듈의 Kotlin 증분 컴파일 비활성화 (앱 모듈 설정에는 영향 없음)
+  - 플러그인 업그레이드로 pub 캐시 경로가 바뀌면 증분 컴파일이 출력 클래스를 비워 `GeneratedPluginRegistrant` 에서 `cannot find symbol: ViaLinkFlutterPlugin` 이 발생하고, `flutter clean` 전까지 복구되지 않던 문제를 예방합니다.
+- 최소 지원 버전 상향: Flutter 3.44 / Dart 3.12
+  - Flutter 3.44 미만 프로젝트는 기존 3.2.17 이 그대로 해석되므로 영향이 없습니다.
+- Dart API 변경 없음.
+
 ## 3.2.17
 
 - pub.dev 메타데이터 정리

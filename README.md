@@ -39,9 +39,11 @@ This runs on the link server — no extra SDK code needed.
 
 ## Installation
 
+Requires Flutter 3.44+ / Dart 3.12+. The Android plugin uses [Built-in Kotlin](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin), so it works with AGP 9 (including `android.builtInKotlin=true`) as well as AGP 8.
+
 ```yaml
 dependencies:
-  vialink_flutter_plugin: ^3.2.17
+  vialink_flutter_plugin: ^3.2.18
 ```
 
 ## Usage
