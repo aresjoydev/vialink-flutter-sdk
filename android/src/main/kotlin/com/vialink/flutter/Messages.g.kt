@@ -58,7 +58,8 @@ data class VLDeepLinkData (
   val path: String,
   val params: Map<String?, String?>? = null,
   val shortCode: String? = null,
-  val linkId: Long? = null
+  val linkId: Long? = null,
+  val dynamicValues: List<String?>? = null
 )
  {
   companion object {
@@ -67,7 +68,8 @@ data class VLDeepLinkData (
       val params = pigeonVar_list[1] as Map<String?, String?>?
       val shortCode = pigeonVar_list[2] as String?
       val linkId = pigeonVar_list[3] as Long?
-      return VLDeepLinkData(path, params, shortCode, linkId)
+      val dynamicValues = pigeonVar_list[4] as List<String?>?
+      return VLDeepLinkData(path, params, shortCode, linkId, dynamicValues)
     }
   }
   fun toList(): List<Any?> {
@@ -76,6 +78,7 @@ data class VLDeepLinkData (
       params,
       shortCode,
       linkId,
+      dynamicValues,
     )
   }
 }

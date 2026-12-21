@@ -22,12 +22,14 @@ class VLDeepLinkData {
     this.params,
     this.shortCode,
     this.linkId,
+    this.dynamicValues,
   });
 
   final String path;
   final Map<String?, String?>? params;
   final String? shortCode;
   final int? linkId;
+  final List<String?>? dynamicValues;
 }
 
 /// 링크 생성 요청 인자

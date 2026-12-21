@@ -8,16 +8,23 @@ class DeepLinkData {
   final String? shortCode;
   final int? linkId;
 
+  /// short code 뒤에 붙은 경로 값(최대 2칸).
+  ///
+  /// `/{slug}/{code}/A/B` 이면 `['A', 'B']`, 값이 없으면 null입니다.
+  /// `params['_dynamic']`에는 같은 값이 `'A/B'`로 들어 있습니다.
+  final List<String>? dynamicValues;
+
   const DeepLinkData({
     required this.path,
     this.params = const {},
     this.shortCode,
     this.linkId,
+    this.dynamicValues,
   });
 
   @override
   String toString() =>
-      'DeepLinkData(path: $path, params: $params, shortCode: $shortCode, linkId: $linkId)';
+      'DeepLinkData(path: $path, params: $params, shortCode: $shortCode, linkId: $linkId, dynamicValues: $dynamicValues)';
 
   @override
   bool operator ==(Object other) =>
@@ -26,10 +33,21 @@ class DeepLinkData {
           path == other.path &&
           shortCode == other.shortCode &&
           linkId == other.linkId &&
+          _listsEqual(dynamicValues, other.dynamicValues) &&
           _mapsEqual(params, other.params);
 
   @override
-  int get hashCode => Object.hash(path, shortCode, linkId);
+  int get hashCode => Object.hash(
+      path, shortCode, linkId, Object.hashAll(dynamicValues ?? const []));
+
+  static bool _listsEqual(List<String>? a, List<String>? b) {
+    if (a == null || b == null) return a == b;
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
 
   static bool _mapsEqual(Map<String, String> a, Map<String, String> b) {
     if (a.length != b.length) return false;

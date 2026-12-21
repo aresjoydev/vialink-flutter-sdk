@@ -272,6 +272,7 @@ extension _VLDeepLinkDataToDart on VLDeepLinkData {
       params: dartParams,
       shortCode: shortCode,
       linkId: linkId,
+      dynamicValues: dynamicValues?.whereType<String>().toList(),
     );
   }
 }

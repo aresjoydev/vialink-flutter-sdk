@@ -219,5 +219,6 @@ private fun DeepLinkData.toPigeon(): VLDeepLinkData {
         params = params.mapKeys { it.key },
         shortCode = shortCode,
         linkId = linkId?.toLong(),
+        dynamicValues = dynamicValues,
     )
 }

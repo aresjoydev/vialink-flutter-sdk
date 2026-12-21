@@ -40,12 +40,24 @@ void main() {
       expect(a, isNot(equals(c)));
     });
 
+    test('경로 값(dynamicValues)도 동등성 비교에 들어간다', () {
+      const a = DeepLinkData(path: '/t', dynamicValues: ['A', 'B']);
+      // const 정규화를 피하려고 런타임에 만든 목록과 비교한다
+      final same = DeepLinkData(path: '/t', dynamicValues: 'A/B'.split('/'));
+
+      expect(a, equals(same));
+      expect(a.hashCode, same.hashCode);
+      expect(a, isNot(equals(const DeepLinkData(path: '/t', dynamicValues: ['A']))));
+      expect(a, isNot(equals(const DeepLinkData(path: '/t'))));
+    });
+
     test('기본값', () {
       const data = DeepLinkData(path: '/');
 
       expect(data.params, isEmpty);
       expect(data.shortCode, isNull);
       expect(data.linkId, isNull);
+      expect(data.dynamicValues, isNull);
     });
   });
 

@@ -76,6 +76,7 @@ struct VLDeepLinkData {
   var params: [String?: String?]? = nil
   var shortCode: String? = nil
   var linkId: Int64? = nil
+  var dynamicValues: [String?]? = nil
 
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
@@ -84,12 +85,14 @@ struct VLDeepLinkData {
     let params: [String?: String?]? = nilOrValue(pigeonVar_list[1])
     let shortCode: String? = nilOrValue(pigeonVar_list[2])
     let linkId: Int64? = nilOrValue(pigeonVar_list[3])
+    let dynamicValues: [String?]? = nilOrValue(pigeonVar_list[4])
 
     return VLDeepLinkData(
       path: path,
       params: params,
       shortCode: shortCode,
-      linkId: linkId
+      linkId: linkId,
+      dynamicValues: dynamicValues
     )
   }
   func toList() -> [Any?] {
@@ -98,6 +101,7 @@ struct VLDeepLinkData {
       params,
       shortCode,
       linkId,
+      dynamicValues,
     ]
   }
 }

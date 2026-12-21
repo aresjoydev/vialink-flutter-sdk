@@ -173,7 +173,8 @@ private extension DeepLinkData {
             path: path,
             params: params,
             shortCode: shortCode,
-            linkId: linkId.map { Int64($0) }
+            linkId: linkId.map { Int64($0) },
+            dynamicValues: dynamicValues
         )
     }
 }

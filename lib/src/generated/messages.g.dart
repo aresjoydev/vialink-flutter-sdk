@@ -32,6 +32,7 @@ class VLDeepLinkData {
     this.params,
     this.shortCode,
     this.linkId,
+    this.dynamicValues,
   });
 
   String path;
@@ -42,12 +43,15 @@ class VLDeepLinkData {
 
   int? linkId;
 
+  List<String?>? dynamicValues;
+
   Object encode() {
     return <Object?>[
       path,
       params,
       shortCode,
       linkId,
+      dynamicValues,
     ];
   }
 
@@ -58,6 +62,7 @@ class VLDeepLinkData {
       params: (result[1] as Map<Object?, Object?>?)?.cast<String?, String?>(),
       shortCode: result[2] as String?,
       linkId: result[3] as int?,
+      dynamicValues: (result[4] as List<Object?>?)?.cast<String?>(),
     );
   }
 }

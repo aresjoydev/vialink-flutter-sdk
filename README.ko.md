@@ -41,7 +41,7 @@ Flutter 3.44+ / Dart 3.12+ 가 필요합니다. Android 플러그인은 [Built-i
 
 ```yaml
 dependencies:
-  vialink_flutter_plugin: ^3.2.19
+  vialink_flutter_plugin: ^3.2.20
 ```
 
 ## 사용법
@@ -81,6 +81,10 @@ ViaLinkSDK.instance.onDeferredDeepLink((data, error) {
   }
 });
 ```
+
+링크 뒤에는 경로 값을 최대 두 칸 붙일 수 있습니다(`https://vialink.app/{slug}/{code}/PARTNER_001/USER_001`).
+`data.dynamicValues`는 칸별 배열(`["PARTNER_001", "USER_001"]`, 값이 없으면 `null`)이고,
+`data.params["_dynamic"]`에는 같은 값이 `/`로 이어져 들어 있습니다.
 
 ### 3. Pull API
 
