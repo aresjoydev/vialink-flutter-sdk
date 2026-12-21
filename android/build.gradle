@@ -21,13 +21,17 @@ buildscript {
 // KGP 는 태스크 설정 시 이 값을 project extra properties 에서 먼저 읽는다. 소스가 작아 전체 재컴파일 비용은 무시할 수준.
 ext['kotlin.incremental'] = 'false'
 
-def pluginRepo = "file://${project.projectDir}/repo"
+// 번들 AAR 이 들어 있는 로컬 Maven 저장소.
+// "file://" + 경로 문자열로 만들면 Windows 경로(C:\...)나 공백이 든 경로에서 올바른 URI 가 되지 않아
+// Gradle 9 에서 "Cannot convert URI ... to a file" 로 앱 빌드 전체가 실패한다. File → URI 로 변환한다.
+// 아래 클로저 안에서는 project 가 순회 중인 다른 프로젝트를 가리키므로 반드시 바깥에서 계산한다.
+def pluginRepoUri = project.file('repo').toURI()
 rootProject.allprojects {
     repositories {
         google()
         mavenCentral()
         maven {
-            url pluginRepo
+            url = pluginRepoUri
         }
     }
 }
@@ -70,4 +74,6 @@ dependencies {
     // AAR 내부의 transitive 의존성
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    // Play 설치 리퍼러(클릭 토큰 vl_ct) 읽기 — 빠지면 오류 없이 IP 기반 매칭으로만 동작한다
+    implementation 'com.android.installreferrer:installreferrer:2.2'
 }

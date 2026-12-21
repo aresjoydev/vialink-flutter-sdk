@@ -1,3 +1,15 @@
+## 3.2.19
+
+- Android: 값이 붙은 링크(`/{slug}/{code}/{값}`)로 앱이 열릴 때 `onDeepLink` 가 오지 않던 문제 수정 (네이티브 SDK 3.2.26)
+  - 마지막 경로 구간(값)을 링크 코드로 조회해 실패하던 문제입니다. 이제 값은 `params['_dynamic']`, 쿼리는 `params['_query']`(JSON 문자열)로 전달되어 디퍼드 딥링크와 같은 모양입니다.
+  - 서버가 만든 커스텀 스킴 URL(`{scheme}://{slug}/{code}?fp=…`)도 해석합니다.
+- Android: Play 스토어를 거친 설치는 설치 리퍼러의 클릭 토큰으로 디퍼드 매칭
+  - 클릭과 첫 실행 사이에 IP 가 바뀌어도(와이파이 ↔ LTE) 매칭됩니다. 리퍼러를 읽지 못하면 기존처럼 IP·OS 정보로 매칭합니다.
+- Android: Windows 에서 앱 빌드가 `Cannot convert URI … to a file` 로 실패하던 문제 수정
+  - 번들 AAR 저장소 주소를 `"file://" + 경로` 문자열 대신 `File.toURI()` 로 만듭니다.
+- iOS: 값이 붙은 링크에서 `onDeepLink` 가 오지 않던 문제 수정 (네이티브 SDK 3.3.1) — Android 와 같은 규칙으로 `_dynamic`·`_query` 를 전달합니다.
+- Dart API 변경 없음.
+
 ## 3.2.18
 
 - Android: Built-in Kotlin 으로 마이그레이션
