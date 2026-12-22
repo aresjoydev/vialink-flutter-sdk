@@ -41,7 +41,7 @@ Flutter 3.44+ / Dart 3.12+ 가 필요합니다. Android 플러그인은 [Built-i
 
 ```yaml
 dependencies:
-  vialink_flutter_plugin: ^3.2.20
+  vialink_flutter_plugin: ^3.2.21
 ```
 
 ## 사용법

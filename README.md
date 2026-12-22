@@ -43,7 +43,7 @@ Requires Flutter 3.44+ / Dart 3.12+. The Android plugin uses [Built-in Kotlin](h
 
 ```yaml
 dependencies:
-  vialink_flutter_plugin: ^3.2.20
+  vialink_flutter_plugin: ^3.2.21
 ```
 
 ## Usage
