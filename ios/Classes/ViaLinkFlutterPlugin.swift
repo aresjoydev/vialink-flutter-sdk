@@ -6,7 +6,7 @@ import ViaLinkCore
 ///
 /// Pigeon 생성 ViaLinkHostApi 프로토콜을 구현하여 네이티브 ViaLinkSDK를 호출합니다.
 /// Universal Link / URL Scheme을 자동 감지하여 딥링크를 처리합니다.
-public class ViaLinkFlutterPlugin: NSObject, FlutterPlugin, ViaLinkHostApi {
+public class ViaLinkFlutterPlugin: NSObject, FlutterPlugin, FlutterSceneLifeCycleDelegate, ViaLinkHostApi {
 
     private static let wrapperVersion = "2.0.0"
 
@@ -21,6 +21,8 @@ public class ViaLinkFlutterPlugin: NSObject, FlutterPlugin, ViaLinkHostApi {
 
         // Universal Link / URL Scheme 자동 처리
         registrar.addApplicationDelegate(instance)
+        // UIScene 앱은 꺼진 상태에서 링크로 켜질 때 application(_:continue:) 가 불리지 않으므로 scene 이벤트도 받는다
+        registrar.addSceneDelegate(instance)
     }
 
     // MARK: - ViaLinkHostApi (Pigeon)
@@ -146,7 +148,41 @@ public class ViaLinkFlutterPlugin: NSObject, FlutterPlugin, ViaLinkHostApi {
         }
     }
 
-    // MARK: - Universal Link 자동 처리
+    // MARK: - Universal Link 자동 처리 (UIScene 앱)
+
+    /// 앱이 꺼진 상태에서 링크로 켜진 경우.
+    /// ViaLink 링크일 때만 true — true 를 돌려주면 다른 플러그인이 이 링크를 받지 못한다.
+    public func scene(
+        _ scene: UIScene,
+        willConnectTo session: UISceneSession,
+        options connectionOptions: UIScene.ConnectionOptions?
+    ) -> Bool {
+        guard let options = connectionOptions else { return false }
+        var handled = false
+        for activity in options.userActivities
+            where activity.activityType == NSUserActivityTypeBrowsingWeb {
+            handled = ViaLinkSDK.shared.handleUniversalLink(activity) || handled
+        }
+        return handleURLContexts(options.urlContexts) || handled
+    }
+
+    public func scene(_ scene: UIScene, continue userActivity: NSUserActivity) -> Bool {
+        return ViaLinkSDK.shared.handleUniversalLink(userActivity)
+    }
+
+    public func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) -> Bool {
+        return handleURLContexts(URLContexts)
+    }
+
+    private func handleURLContexts(_ contexts: Set<UIOpenURLContext>) -> Bool {
+        var handled = false
+        for context in contexts {
+            handled = ViaLinkSDK.shared.handleURL(context.url) || handled
+        }
+        return handled
+    }
+
+    // MARK: - Universal Link 자동 처리 (Scene 을 쓰지 않는 앱)
 
     public func application(
         _ application: UIApplication,

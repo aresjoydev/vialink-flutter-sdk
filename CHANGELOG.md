@@ -1,3 +1,12 @@
+## 3.2.22
+
+- iOS: UIScene 구조의 앱이 꺼진 상태에서 링크로 켜질 때 `onDeepLink` 가 오지 않던 문제 수정
+  - 최신 Flutter 는 앱을 UIScene 구조로 자동 전환합니다. 이제 플러그인이 scene 이벤트를 직접 받으므로 `SceneDelegate` 에 코드를 넣지 않아도 됩니다.
+  - 이미 `SceneDelegate` 에서 `handleUniversalLink` / `handleURL` 을 부르고 있어도 콜백은 한 번만 호출됩니다.
+- `onDeepLink` · `onDeferredDeepLink` 를 늦게 등록하면 그 전에 도착한 결과가 사라지던 문제 수정 (iOS · Android 공통)
+  - 마지막 결과를 보관했다가 콜백을 등록할 때 한 번 전달합니다. 놓친 결과를 `getDeepLinkData()` 로 직접 조회해 화면을 옮기던 앱은 이동이 두 번 되지 않는지 확인하세요.
+- Dart API 변경 없음.
+
 ## 3.2.21
 
 - iOS: 앱 첫 실행 때 네트워크가 막혀 있으면 디퍼드 딥링크를 잃던 문제 수정 (네이티브 SDK 3.3.3)

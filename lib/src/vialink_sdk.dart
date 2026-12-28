@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'generated/messages.g.dart';
 import 'models/deep_link_data.dart';
@@ -10,16 +12,16 @@ import 'models/payment_result.dart';
 /// Flutter 측은 Pigeon 타입-안전 채널을 통한 래퍼만 제공합니다.
 ///
 /// ```dart
-/// // 1. 초기화
-/// await ViaLinkSDK.instance.configure(apiKey: 'YOUR_API_KEY');
-///
-/// // 2. 콜백 등록 (init 전후 무관 — 미등록 시 네이티브에서 캐시)
+/// // 1. 콜백 등록 (configure() 전을 권장 — 나중에 등록하면 그동안 도착한 마지막 결과를 등록할 때 전달)
 /// ViaLinkSDK.instance.onDeepLink((data) {
 ///   Navigator.pushNamed(context, data.path);
 /// });
 /// ViaLinkSDK.instance.onDeferredDeepLink((data, error) {
 ///   if (data != null) Navigator.pushNamed(context, data.path);
 /// });
+///
+/// // 2. 초기화
+/// await ViaLinkSDK.instance.configure(apiKey: 'YOUR_API_KEY');
 ///
 /// // 3. Pull API
 /// final deferred = await ViaLinkSDK.instance.awaitDeferredLinkData();
@@ -40,6 +42,10 @@ class ViaLinkSDK {
   void Function(DeepLinkData data)? _deepLinkCallback;
   void Function(DeepLinkData? data, String? error)? _deferredCallback;
 
+  // 콜백 등록 전에 도착한 마지막 결과 — 네이티브는 이미 전달한 것으로 처리해 다시 보내지 않으므로 여기서 보관한다.
+  DeepLinkData? _pendingDeepLink;
+  (DeepLinkData?, String?)? _pendingDeferred;
+
   /// SDK 초기화 — main.dart 또는 App Widget에서 호출
   ///
   /// 네이티브 SDK의 `init()`/`configure()`를 호출합니다.
@@ -57,7 +63,7 @@ class ViaLinkSDK {
   /// 딥링크 수신 콜백 등록
   ///
   /// App Link / Universal Link로 앱이 실행되었을 때 호출됩니다.
-  /// init 전에 등록해도 됩니다 — 결과가 먼저 도착하면 네이티브에서 캐시했다가 등록 시 즉시 전달합니다.
+  /// configure() 전에 등록하는 것을 권장합니다. 등록 전에 도착한 딥링크는 마지막 1건을 보관했다가 등록하면 전달합니다.
   ///
   /// ```dart
   /// ViaLinkSDK.instance.onDeepLink((data) {
@@ -66,6 +72,9 @@ class ViaLinkSDK {
   /// ```
   void onDeepLink(void Function(DeepLinkData data) callback) {
     _deepLinkCallback = callback;
+    final pending = _pendingDeepLink;
+    _pendingDeepLink = null;
+    if (pending != null) scheduleMicrotask(() => callback(pending));
   }
 
   /// 디퍼드 딥링크 콜백 등록
@@ -86,6 +95,11 @@ class ViaLinkSDK {
     void Function(DeepLinkData? data, String? error) callback,
   ) {
     _deferredCallback = callback;
+    final pending = _pendingDeferred;
+    _pendingDeferred = null;
+    if (pending != null) {
+      scheduleMicrotask(() => callback(pending.$1, pending.$2));
+    }
   }
 
   /// URL 기반 딥링크 수동 처리
@@ -247,13 +261,23 @@ class _ViaLinkFlutterApiHandler implements ViaLinkFlutterApi {
   @override
   void onDeepLink(VLDeepLinkData data) {
     final dartData = data.toDart();
-    _sdk._deepLinkCallback?.call(dartData);
+    final callback = _sdk._deepLinkCallback;
+    if (callback == null) {
+      _sdk._pendingDeepLink = dartData;
+      return;
+    }
+    callback(dartData);
   }
 
   @override
   void onDeferredDeepLink(VLDeepLinkData? data, String? error) {
     final dartData = data?.toDart();
-    _sdk._deferredCallback?.call(dartData, error);
+    final callback = _sdk._deferredCallback;
+    if (callback == null) {
+      _sdk._pendingDeferred = (dartData, error);
+      return;
+    }
+    callback(dartData, error);
   }
 }
 
